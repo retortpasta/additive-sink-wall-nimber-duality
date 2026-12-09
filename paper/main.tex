@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Proof of Full Nimber Duality (Eq. 3) for Additive Sink vs Wall Subtraction}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Full Nimber Duality for Additive Sink vs.\ Wall Subtraction Games}
+\author{Yusuke Saito}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~Eq.~(3) of Bhagat, Larsson, Manabe, and Yamashita (\texttt{arXiv:2601.18715v3}, March 2026): for every additive $3$-element subtraction set $S = \{m, m+\delta, 2m+\delta\}$ ($m, \delta \ge 1$), the wall and sink nimber sequences satisfy $v_{\mathrm{wall}}([x]_p) = \sigma(v_{\mathrm{sink}}([-s_2-x]_p))$ under $\sigma = (0 \leftrightarrow 2, 1 \leftrightarrow 1, 3 \leftrightarrow 3)$ for all nimber values $\{0,1,2,3\}$.
+\end{abstract}
+
+\begin{lemma}[Dual-Mex Reduction]
+Let $u(y) = v_{\mathrm{sink}}(y \bmod p)$. Since $y$ is a sink predecessor of both $y+s_1$ and $y+s_2$, we always have $b := u(y+s_1) \ne a := u(y)$ and $c := u(y+s_2) \ne a$. Over all $36$ such valid triples $(a,b,c) \in \{0,1,2,3\}^3$, the dual-mex identity $\sigma(a) = \operatorname{mex}\{\sigma(b), \sigma(c), \sigma(\operatorname{mex}\{a,b,c\})\}$ holds except on Pattern~1 ($\{(0,3,3),(1,3,3)\}$) and Pattern~2 ($\{(3,0,0),(3,1,1),(3,2,2)\}$).
+\end{lemma}
+
+\begin{theorem}
+For all $m, \delta \ge 1$ and $x \ge 0$, $v_{\mathrm{wall}}([x]_p) = \sigma(v_{\mathrm{sink}}([-s_2-x]_p))$.
+\end{theorem}
+
+\begin{proof}
+Using the exact periodic sink word from Theorem~2 of \cite{BLMY26}, $u$ satisfies: (A) $u(y)=1 \implies u(y+m)=2$; (B) $u(y)=3 \implies u(y+m)=0$; (C) $u(y)=3 \implies u(y-m)=0$ or $u(y+\delta)=0$; (D) $u(y)=3 \implies u(y-s_2)=1$. Facts~D and A exclude Pattern~1 (if $u(y+s_1)=u(y+s_2)=3$, Fact~D yields $u(y)=1$, whence Fact~A yields $u(y+s_1)=2\ne 3$). Facts~B and C exclude Pattern~2 (if $u(y)=3$ and $u(y+s_1)=u(y+s_2)$, Fact~B gives $u(y+s_1)=u(y+s_2)=0$, forcing $u(y+\delta)\ne 0$ and $u(y-m)\ne 0$). Combining with the base values $0 \le x < s_3$ completes the induction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BLMY26} A. Bhagat, U. Larsson, H. Manabe, and T. Yamashita, \emph{Subtraction games with additive sets: sink vs wall}, arXiv:2601.18715v3 (2026).
+\end{thebibliography}
+
+\end{document}

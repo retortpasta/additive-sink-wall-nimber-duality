@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this unrefereed research note using the metadata below."
+title: "Proof of Full Nimber Duality (Eq. 3) for Additive Sink vs Wall Subtraction"
+type: software
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-09
+repository-code: "https://github.com/retortpasta/additive-sink-wall-nimber-duality"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  title: "Proof of Full Nimber Duality (Eq. 3) for Additive Sink vs Wall Subtraction"
+  year: 2026
+  month: 12
+  url: "https://github.com/retortpasta/additive-sink-wall-nimber-duality/blob/main/paper/main.pdf"
